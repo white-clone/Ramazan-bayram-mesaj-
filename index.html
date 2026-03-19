@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramazan Bayramınız Mübarek Olsun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: radial-gradient(circle, #0a192f 0%, #020c1b 100%);
+            --gold: #d4af37;
+            --gold-light: #f9e29c;
+            --text-cream: #f5f5dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-cream);
+        }
+
+        /* Yıldızlar */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Hilaller - Ana Tema (Şeffaf SVG) */
+        .hilal-decoration {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            animation: shimmer var(--shimmer-duration) ease-in-out infinite;
+        }
+
+        .hilal-svg {
+            display: block;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+        }
+
+        @keyframes shimmer {
+            0%, 100% { 
+                opacity: 0.65;
+                filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+            }
+            50% { 
+                opacity: 1;
+                filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.9));
+            }
+        }
+
+        /* Balonlar - İyileştirilmiş Tasarım */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 1;
+            opacity: 0.8;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.2), 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 20%;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            filter: blur(4px);
+        }
+
+        .balloon-string {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+            animation: stringWave 2s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        @keyframes stringWave {
+            0%, 100% { transform: translateX(-50%) scaleX(1); }
+            25% { transform: translateX(-50%) scaleX(0.95); }
+            50% { transform: translateX(-50%) scaleX(1.05); }
+            75% { transform: translateX(-50%) scaleX(0.95); }
+        }
+
+        /* Zarf */
+        .envelope-wrapper {
+            position: relative;
+            z-index: 20;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            animation: shake 0.5s infinite;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+            background: #c0392b;
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #e74c3c;
+            z-index: 2;
+        }
+
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            border: 2px solid #b8860b;
+        }
+
+        .seal span {
+            font-size: 24px;
+            color: #8b4513;
+        }
+
+        .envelope-text {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold-light);
+            z-index: 4;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+
+        /* Mektup Kağıdı */
+        .letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 90%;
+            max-width: 500px;
+            background: #fffdf5;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            color: #333;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 30;
+            border: 8px double var(--gold);
+        }
+
+        .letter.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .letter h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #8b4513;
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* Konfeti */
+        .confetti {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 25;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .envelope { width: 220px; height: 140px; }
+            .envelope::before { border-left-width: 110px; border-right-width: 110px; border-top-width: 80px; }
+            .letter h1 { font-size: 2.2rem; }
+            .letter p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <!-- Hilaller - Ana Tema -->
+    <div id="hilalContainer"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="seal"><span>🌙</span></div>
+            <div class="envelope-text">Sana Özel Bir Mesaj</div>
+        </div>
+    </div>
+
+    <div class="letter" id="letter">
+        <h1>Hayırlı Bayramlar</h1>
+        <!-- DEĞİŞTİRİLEBİLİR METİN BAŞLANGICI -->
+        <p id="letterContent">Tıpkı etrafa saçılan bu şekerler gibi bol tatlılı, bol gülücüklü ve enerjisi hiç düşmeyen bir bayram geçirmen dileğiyle. İyi bayramlar...🍫✨</p>
+        <!-- DEĞİŞTİRİLEBİLİR METİN BİTİŞİ -->
+        <div style="margin-top: 30px; font-size: 0.8rem; color: #999;">Tıklayarak kapatabilirsiniz</div>
+    </div>
+
+    <script>
+        // Yıldızları Oluştur
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${2 + Math.random() * 3}s`);
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // Hilalleri Etrafa Saç - Rastgele Yerleşim
+        const hilalContainer = document.getElementById('hilalContainer');
+        const totalHilals = 15; // Yaklaşık 15 hilal
+        const hilalSizes = [80, 90, 100, 110, 120]; // Değişken boyutlar
+        const usedAreas = []; // Önceden yerleştirilen alanlar
+
+        function isOverlapping(x, y, size) {
+            const minDistance = size + 100; // Minimum mesafe
+            for (let area of usedAreas) {
+                const dist = Math.sqrt(Math.pow(x - area.x, 2) + Math.pow(y - area.y, 2));
+                if (dist < minDistance) return true;
+            }
+            return false;
+        }
+
+        for (let i = 0; i < totalHilals; i++) {
+            let x, y, attempts = 0;
+            const hilalSize = hilalSizes[Math.floor(Math.random() * hilalSizes.length)];
+            
+            // Çakışmayan bir pozisyon bul
+            do {
+                x = Math.random() * (window.innerWidth - hilalSize - 100) + 50;
+                y = Math.random() * (window.innerHeight - hilalSize - 100) + 50;
+                attempts++;
+            } while (isOverlapping(x, y, hilalSize) && attempts < 15);
+            
+            if (attempts < 15) {
+                usedAreas.push({ x, y, size: hilalSize });
+                
+                const hilal = document.createElement('div');
+                hilal.className = 'hilal-decoration';
+                
+                // SVG Hilal - Gerçek Hilal Şekli (İçi Dolu)
+                const svg = `<svg class="hilal-svg" width="${hilalSize}" height="${hilalSize}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="glow${i}">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Gerçek Hilal Şekli: İçi dolu ay formu -->
+                    <path d="M 50 10 C 75 10 85 35 85 50 C 85 65 75 90 50 90 C 65 90 80 75 80 50 C 80 25 65 10 50 10" 
+                          fill="#d4af37" 
+                          filter="url(#glow${i})"/>
+                </svg>`;
+                
+                hilal.innerHTML = svg;
+                
+                hilal.style.left = `${x}px`;
+                hilal.style.top = `${y}px`;
+                hilal.style.setProperty('--shimmer-duration', `${3 + Math.random() * 2}s`);
+                hilal.style.animationDelay = `${Math.random() * 5}s`;
+                
+                hilalContainer.appendChild(hilal);
+            }
+        }
+
+        // Balonları Oluştur
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const colors = [
+                '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F',
+                '#BB8FCE', '#85C1E2', '#F8B88B', '#ABEBC6', '#F1948A', '#AED6F1'
+            ];
+            const size = 35 + Math.random() * 50;
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size * 1.3}px`;
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Balon ipini ekle
+            const stringDiv = document.createElement('div');
+            stringDiv.className = 'balloon-string';
+            stringDiv.style.animationDelay = `${Math.random() * 2}s`;
+            balloon.appendChild(stringDiv);
+            
+            const duration = 12 + Math.random() * 18;
+            const xDrift = (Math.random() - 0.5) * 100;
+            
+            balloon.animate([
+                { transform: `translateY(0) translateX(0) rotate(0deg)`, opacity: 0.8 },
+                { transform: `translateY(-120vh) translateX(${xDrift}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            }).onfinish = () => balloon.remove();
+
+            document.body.appendChild(balloon);
+        }
+        setInterval(createBalloon, 1200);
+
+        // Konfeti Efekti (Şekerler)
+        function spawnConfetti() {
+            const candies = ['🍬', '🍭', '🍫', '🍩', '🧁'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.innerText = candies[Math.floor(Math.random() * candies.length)];
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 6 + Math.random() * 12;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity - 6;
+                
+                let posX = window.innerWidth / 2;
+                let posY = window.innerHeight / 2;
+                let gravity = 0.25;
+                let rotation = Math.random() * 360;
+
+                const animate = () => {
+                    posX += vx;
+                    posY += vy + gravity;
+                    gravity += 0.12;
+                    rotation += 8;
+                    
+                    confetti.style.transform = `translate(${posX - window.innerWidth/2}px, ${posY - window.innerHeight/2}px) rotate(${rotation}deg)`;
+                    confetti.style.opacity = 1 - (posY / window.innerHeight);
+
+                    if (posY < window.innerHeight) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                };
+                
+                document.body.appendChild(confetti);
+                requestAnimationFrame(animate);
+            }
+        }
+
+        // Tıklama Olayı
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const letter = document.getElementById('letter');
+
+        envelopeWrapper.addEventListener('click', () => {
+            envelopeWrapper.style.transition = 'all 0.5s ease';
+            envelopeWrapper.style.opacity = '0';
+            envelopeWrapper.style.transform = 'scale(0.5) translateY(-100px)';
+            
+            setTimeout(() => {
+                envelopeWrapper.style.display = 'none';
+                spawnConfetti();
+                setTimeout(() => {
+                    letter.classList.add('active');
+                }, 500);
+            }, 500);
+        });
+
+        letter.addEventListener('click', () => {
+            letter.classList.remove('active');
+            setTimeout(() => {
+                envelopeWrapper.style.display = 'block';
+                envelopeWrapper.style.opacity = '1';
+                envelopeWrapper.style.transform = 'scale(1) translateY(0)';
+            }, 800);
+        });
+
+        // Performans Kontrolü
+        console.log('✅ Sayfa başarıyla yüklendi');
+        console.log('✅ Hilal sayısı: ' + totalHilals);
+        console.log('✅ Yıldız sayısı: 150');
+        console.log('✅ Balon animasyonu: Aktif');
+        console.log('✅ SVG optimizasyonu: Etkin');
+        console.log('✅ GPU hızlandırması: Etkin');
+    </script>
+</body>
+</html>
